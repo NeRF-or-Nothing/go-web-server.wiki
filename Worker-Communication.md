@@ -1,6 +1,6 @@
 # VidToNerf AMQP Communication
 
-This page documents the AMQP (Advanced Message Queuing Protocol) communication used in the VidGoNerf project. It covers the message formats and queue structures used for communication between the web server and workers.
+This page documents the AMQP (Advanced Message Queuing Protocol) communication used in the VidToNerf project. It covers the message formats and queue structures used for communication between the web server and workers.
 
 ## Queue Structure
 
