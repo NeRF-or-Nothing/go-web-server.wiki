@@ -125,11 +125,65 @@ Retrieves metadata about the resources available for a scene.
 
 - **URL:** `/user/scene/metadata/:scene_id`
 - **Method:** `GET`
-- **URL Params:** 
+- **URL Params:**
   - `scene_id`: ID of the scene
 - **Success Response:**
   - **Code:** 200
   - **Content:** JSON object containing resource metadata
+- **Example Response:**
+  - **Code:** 200
+  - **Content**:
+
+```json
+{
+  "uuid": "5f9b2c1b3e7a8d1234567890",
+  "status": 200,
+  "error": 0,
+  "message": "Scene metadata retrieved successfully",
+  "resources": {
+    "splat_cloud": {
+      "1000": {
+        "exists": true,
+        "size": 1048576,
+        "chunks": 1,
+        "last_chunk_size": 1048576
+      },
+      "7000": {
+        "exists": true,
+        "size": 2097152,
+        "chunks": 2,
+        "last_chunk_size": 1048576
+      },
+      "30000": {
+        "exists": false,
+        "size": 0,
+        "chunks": 0,
+        "last_chunk_size": 0
+      }
+    },
+    "video": {
+      "1000": {
+        "exists": true,
+        "size": 5242880,
+        "chunks": 5,
+        "last_chunk_size": 1048576
+      },
+      "7000": {
+        "exists": true,
+        "size": 10485760,
+        "chunks": 10,
+        "last_chunk_size": 1048576
+      },
+      "30000": {
+        "exists": false,
+        "size": 0,
+        "chunks": 0,
+        "last_chunk_size": 0
+      }
+    }
+  }
+}
+```
 
 ### Get Scene Thumbnail
 
@@ -166,6 +220,24 @@ Retrieves the progress of scene processing.
 - **Success Response:**
   - **Code:** 200
   - **Content:** JSON object containing progress information
+- **Example Response:**
+  - **Code:** 200
+  - \*\*Content:
+
+```json
+{
+  "uuid": "5f9b2c1b3e7a8d1234567890",
+  "status": 200,
+  "error": 0,
+  "message": "Scene progress retrieved successfully",
+  "processing": true,
+  "overall_position": 3,
+  "overall_size": 10,
+  "stage": "nerf_list",
+  "current_position": 1,
+  "current_size": 5
+}
+```
 
 ### Get Scene Output
 
