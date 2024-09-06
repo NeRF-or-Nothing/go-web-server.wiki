@@ -4,14 +4,14 @@ This page documents the AMQP (Advanced Message Queuing Protocol) communication u
 
 ## Queue Structure
 
-The following queues are used in the system:
+The following messaging queues are used in the system:
 
 - `sfm-in`: Input queue for SFM (Structure from Motion) jobs
 - `sfm-out`: Output queue for completed SFM jobs
 - `nerf-in`: Input queue for NeRF (Neural Radiance Fields) jobs
 - `nerf-out`: Output queue for completed NeRF jobs
 
-Additional queue lists managed by the `QueueListManager`:
+Additional scene queue lists managed by the `QueueListManager`:
 
 - `sfm_list`: List of SFM jobs in progress
 - `nerf_list`: List of NeRF jobs in progress
