@@ -122,6 +122,7 @@ Uploads a new video and starts processing a new scene.
 ### Get Scene Metadata
 
 Retrieves metadata about the resources available for a scene.
+Chunks are expected to be 1024^2 bytes.
 
 - **URL:** `/user/scene/metadata/:scene_id`
 - **Method:** `GET`
