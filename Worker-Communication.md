@@ -21,7 +21,7 @@ Additional scene queue lists managed by the `QueueListManager`:
 
 ### SFM Job (sfm-in)
 
-When a new video is uploaded and processed by `HandleIncomingVideo`, a SFM job is published to the `sfm-in` queue:
+When a new video is uploaded, a SFM job is published to the `sfm-in` queue:
 
 - **Example**
 
@@ -104,21 +104,23 @@ After processing the SFM result, a NeRF job is published to the `nerf-in` queue 
 The gaussian splatting (blender3D) transform standard is:
 
 ```json
+{
  "camera_angle_x": fov_x,
-  "camera_angle_y": fov_y,
-  "frames": [
-      {
-        "file_path": "path/to/image",
-        "transform_matrix": [
-          [r11, r12, r13, t1],
-          [r21, r22, r23, t2],
-          [r31, r32, r33, t3],
-          [0, 0, 0, 1]
-        ]
-      },
-      // ... more frames ..
+ "camera_angle_y": fov_y,
+ "frames": [
+     {
+       "file_path": "path/to/image",
+       "transform_matrix": [
+         [r11, r12, r13, t1],
+         [r21, r22, r23, t2],
+         [r31, r32, r33, t3],
+         [0, 0, 0, 1]
+       ]
+     },
+     // ... more frames ..
   ],
   // ... rest of nerf-in message ...
+}
 ```
 
 ### NeRF Job Result (nerf-out)
