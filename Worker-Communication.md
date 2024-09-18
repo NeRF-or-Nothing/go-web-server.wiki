@@ -23,8 +23,7 @@ Additional scene queue lists managed by the `QueueListManager`:
 
 When a new video is uploaded, a SFM job is published to the `sfm-in` queue:
 
-- **Example**
-
+**Example**
 ```json
 {
   "id": "5f9b2c1b3e7a8d1234567890",
@@ -36,8 +35,7 @@ When a new video is uploaded, a SFM job is published to the `sfm-in` queue:
 
 After processing, the SFM worker publishes the result to the `sfm-out` queue, which is read by a dedicated goroutine.
 
-- **Example**
-
+**Example**
 ```json
 {
   "id": "5f9b2c1b3e7a8d1234567890",
@@ -71,6 +69,7 @@ After processing, the SFM worker publishes the result to the `sfm-out` queue, wh
 
 After processing the SFM result, a NeRF job is published to the `nerf-in` queue by the sfm-out goroutine. Due to previously supporting tensoRF and now Gaussian Splatting, the matrix transforms must be modified into an alternate form by `nerf-worker` for use:
 
+**Example TensoRF format**
 ```json
 {
   "id": "5f9b2c1b3e7a8d1234567890",
@@ -102,7 +101,6 @@ After processing the SFM result, a NeRF job is published to the `nerf-in` queue 
 ```
 
 The gaussian splatting (blender3D) transform standard is:
-
 ```json
 {
  "camera_angle_x": fov_x,
@@ -127,6 +125,7 @@ The gaussian splatting (blender3D) transform standard is:
 
 After processing, the NeRF worker publishes the result to the `nerf-out` queue:
 
+**Example**
 ```json
 {
   "id": "5f9b2c1b3e7a8d1234567890",
